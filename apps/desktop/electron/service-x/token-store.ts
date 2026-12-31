@@ -84,7 +84,7 @@ export class ServiceXTokenStore {
   }
 
   private async update(mutator: (current: ServiceXSecrets) => ServiceXSecrets): Promise<ServiceXSecrets> {
-    let result: ServiceXSecrets | null = null
+    let result = null as ServiceXSecrets | null
 
     this.mutation = this.mutation
       .catch(() => undefined)

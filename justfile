@@ -144,6 +144,12 @@ test-rust:
 desktop:
     pnpm --dir apps/desktop run dev
 
+# Run the desktop app from this checkout without packaging it (`app`, `dev` or `web`)
+[group('dev')]
+[positional-arguments]
+desktop-source *args:
+    scripts/desktop-source.sh "$@"
+
 # Build the desktop app from source (apps/desktop/scripts/build.mjs), as its E2E suites run it
 [group('dev')]
 desktop-build:
